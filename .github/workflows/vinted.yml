@@ -1,0 +1,42 @@
+name: Vinted Bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # alle 10 Minuten starten (GitHub kann sich verspaeten)
+  workflow_dispatch:          # Knopf zum manuellen Starten
+
+permissions:
+  contents: write             # damit seen.json gespeichert werden kann
+
+concurrency:
+  group: vinted-bot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pakete installieren
+        run: pip install curl_cffi requests
+
+      - name: Vinted abfragen
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          RUN_MINUTES: "9"
+          INTERVAL_SECONDS: "90"
+        run: python vinted_bot.py
+
+      - name: Gesehene Artikel speichern
+        if: always()
+        run: |
+          git config user.name "vinted-bot"
+          git config user.email "vinted-bot"
+          git add seen.json || true
+          git diff --cached --quiet || (git commit -m "seen aktualisiert" && git pull --rebase && git push)
