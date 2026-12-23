@@ -1,0 +1,7 @@
+# Hier kommen deine Vinted-Suchen rein – eine pro Zeile.
+# Am besten: Auf vinted.de im Browser suchen, Filter setzen (Marke, Größe, Preis ...)
+# und dann die komplette Adresse aus der Adresszeile hier einfügen.
+# Einfache Suchwörter gehen auch, z. B.:  carhartt jacke
+# Zeilen mit # am Anfang werden ignoriert.
+
+https://www.vinted.de/catalog?search_text=carhartt%20jacke&price_to=30
